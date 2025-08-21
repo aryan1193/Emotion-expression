@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}About - Emotion Detector{% endblock %}
+
+{% block content %}
+<h3 class="mb-4"><i class="fas fa-info-circle text-primary"></i> About</h3>
+<p>This app demonstrates facial emotion recognition using Django and OpenCV. It detects faces using Haar cascades and predicts emotions with a simple placeholder method. You can replace the model in <code>emotion_app/emotion_detector.py</code> with a proper trained model later.</p>
+
+<h5 class="mt-4">How it works</h5>
+<ol>
+    <li>Upload an image or capture one from your webcam.</li>
+    <li>The server detects faces and estimates the emotion.</li>
+    <li>The result and processed image preview are stored and shown in history.</li>
+</ol>
+{% endblock %}

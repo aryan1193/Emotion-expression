@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}History - Emotion Detector{% endblock %}
+
+{% block content %}
+<h3 class="mb-4"><i class="fas fa-history text-primary"></i> Detection History</h3>
+
+{% if detections %}
+<div class="row">
+    {% for detection in detections %}
+    <div class="col-md-6 col-lg-4 mb-3">
+        <div class="card h-100">
+            <img src="{{ detection.image.url }}" class="card-img-top" alt="Detection Image" style="height: 200px; object-fit: cover;">
+            <div class="card-body">
+                <h6 class="card-title text-capitalize mb-1">{{ detection.detected_emotion }}</h6>
+                <div class="confidence-bar">
+                    <div class="confidence-fill" style="width: {{ detection.confidence_score|floatformat:0 }}%"></div>
+                </div>
+                <small class="text-muted">Confidence: {{ detection.confidence_score|floatformat:1 }}% • {{ detection.created_at|date:'M d, Y H:i' }}</small>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">No detections yet. Try uploading an image on the Detect page.</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Emotion Detector{% endblock %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h1 class="display-4 fw-bold text-gradient">
+        <i class="fas fa-smile text-primary"></i> Welcome to Emotion Detector
+    </h1>
+    <p class="lead text-muted">Discover the power of AI in understanding human emotions through facial expressions</p>
+</div>
+
+<div class="row">
+    <!-- Main Feature Card -->
+    <div class="col-lg-8 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center p-5">
+                <div class="emotion-icon">
+                    <i class="fas fa-brain text-primary"></i>
+                </div>
+                <h3 class="card-title">AI-Powered Emotion Recognition</h3>
+                <p class="card-text">
+                    Our advanced machine learning algorithms can accurately detect and classify human emotions 
+                    from facial expressions. Whether you're happy, sad, surprised, or anything in between, 
+                    our system can identify it with high precision.
+                </p>
+                <a href="{% url 'emotion_app:detect' %}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-camera"></i> Start Detecting Emotions
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="col-lg-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">Quick Stats</h5>
+                <div class="row text-center">
+                    <div class="col-6 mb-3">
+                        <div class="text-primary">
+                            <i class="fas fa-images fa-2x"></i>
+                            <div class="mt-2">
+                                <h4>{{ recent_detections.count }}</h4>
+                                <small>Total Detections</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <div class="text-success">
+                            <i class="fas fa-chart-line fa-2x"></i>
+                            <div class="mt-2">
+                                <h4>7</h4>
+                                <small>Emotions Detected</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="{% url 'emotion_app:history' %}" class="btn btn-outline-primary">
+                    View Full History
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Grid -->
+<div class="row mb-5">
+    <div class="col-md-4 mb-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="fas fa-camera-retro fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Image Upload</h5>
+                <p class="card-text">Simply upload a photo and let our AI analyze the facial expressions to detect emotions.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="fas fa-robot fa-3x text-success mb-3"></i>
+                <h5 class="card-title">AI Analysis</h5>
+                <p class="card-text">Advanced machine learning models process facial features to accurately classify emotions.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="fas fa-chart-pie fa-3x text-warning mb-3"></i>
+                <h5 class="card-title">Detailed Results</h5>
+                <p class="card-text">Get confidence scores and detailed analysis of detected emotions with visual feedback.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Detections -->
+{% if recent_detections %}
+<div class="row">
+    <div class="col-12">
+        <h3 class="mb-4">
+            <i class="fas fa-history text-primary"></i> Recent Detections
+        </h3>
+        <div class="row">
+            {% for detection in recent_detections %}
+            <div class="col-md-6 col-lg-4 mb-3">
+                <div class="card">
+                    <img src="{{ detection.image.url }}" class="card-img-top" alt="Emotion Detection" style="height: 200px; object-fit: cover;">
+                    <div class="card-body">
+                        <h6 class="card-title text-capitalize">{{ detection.detected_emotion }}</h6>
+                        <p class="card-text">
+                            <small class="text-muted">
+                                Confidence: {{ detection.confidence_score|floatformat:1 }}%
+                            </small>
+                        </p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width: {{ detection.confidence_score|floatformat:0 }}%"></div>
+                        </div>
+                        <small class="text-muted">{{ detection.created_at|timesince }} ago</small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Call to Action -->
+<div class="text-center mt-5">
+    <div class="card bg-gradient text-white">
+        <div class="card-body p-5">
+            <h3>Ready to Discover Your Emotions?</h3>
+            <p class="lead">Join thousands of users who are already using our emotion detection technology</p>
+            <a href="{% url 'emotion_app:detect' %}" class="btn btn-light btn-lg">
+                <i class="fas fa-play"></i> Get Started Now
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .text-gradient {
+        background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .bg-gradient {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    }
+</style>
+{% endblock %}
